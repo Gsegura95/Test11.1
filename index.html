@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Homeland Security — Full PDF Quiz (Scrambled)</title>
+  <style>
+    :root{
+      --bg:#071426;
+      --panel:#0b1f3a;
+      --panel2:#0a1a31;
+      --text:#eaf2ff;
+      --muted:#a9c0e6;
+      --line:#17345f;
+      --good:#2ee59d;
+      --bad:#ff5d7a;
+      --warn:#ffd166;
+      --btn:#0f2f57;
+      --btn2:#123a6a;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 20% 0%, #0c2a55 0%, var(--bg) 55%, #050d18 100%);
+      color:var(--text);
+      min-height:100vh;
+    }
+    header{
+      padding:18px 18px 8px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    h1{
+      margin:0 0 6px 0;
+      font-size: 20px;
+      letter-spacing:.3px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:14px 18px 30px;
+      display:grid;
+      gap:14px;
+      grid-template-columns: 360px 1fr;
+    }
+    @media (max-width: 980px){
+      .wrap{grid-template-columns: 1fr;}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      padding:14px 14px 12px;
+      border-bottom:1px solid var(--line);
+      background: rgba(0,0,0,.12);
+    }
+    .card .head h2{
+      margin:0;
+      font-size:14px;
+      letter-spacing:.35px;
+      text-transform:uppercase;
+      color:#d7e7ff;
+    }
+    .card .body{
+      padding:14px;
+    }
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+    .pill{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.15);
+      color:var(--muted);
+      font-size:12px;
+    }
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+    button{
+      cursor:pointer;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--btn2), var(--btn));
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:700;
+      letter-spacing:.2px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    }
+    button:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+    }
+    button.secondary{
+      background: transparent;
+      color: var(--muted);
+      font-weight:700;
+    }
+    button.danger{
+      background: linear-gradient(180deg, rgba(255,93,122,.25), rgba(255,93,122,.10));
+      border-color: rgba(255,93,122,.45);
+    }
+    .qmeta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .bigq{
+      font-size:16px;
+      line-height:1.35;
+      margin: 10px 0 12px;
+    }
+    .choices{
+      display:grid;
+      gap:10px;
+    }
+    .choice{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.16);
+      border-radius:14px;
+      padding:10px 12px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      transition: transform .08s ease;
+    }
+    .choice:hover{transform: translateY(-1px);}
+    .choice input{margin-top:3px;}
+    .choice .letter{
+      width:22px;
+      height:22px;
+      border-radius:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--line);
+      color:#cfe3ff;
+      background: rgba(255,255,255,.04);
+      font-weight:800;
+      flex:0 0 auto;
+    }
+    .choice .txt{
+      color: var(--text);
+      font-size:13px;
+      line-height:1.35;
+      white-space: pre-wrap;
+    }
+    .feedback{
+      margin-top:12px;
+      border-radius:14px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+    }
+    .feedback.good{border-color: rgba(46,229,157,.45); background: rgba(46,229,157,.08);}
+    .feedback.bad{border-color: rgba(255,93,122,.50); background: rgba(255,93,122,.08);}
+    .feedback .title{font-weight:900; margin-bottom:6px;}
+    .feedback .small{color:var(--muted); font-size:13px; line-height:1.35;}
+    .progress{
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(46,229,157,.95), rgba(255,209,102,.95));
+      transition: width .25s ease;
+    }
+    .review{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    .reviewItem{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.16);
+      border-radius:14px;
+      padding:10px 12px;
+    }
+    .reviewItem .q{font-weight:800; margin-bottom:6px;}
+    .reviewItem .a{color: var(--muted); font-size:13px; line-height:1.35; white-space: pre-wrap;}
+    .tag{
+      display:inline-block;
+      margin-top:8px;
+      padding:5px 10px;
+      font-size:12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background: rgba(0,0,0,.15);
+    }
+    .tag.good{border-color: rgba(46,229,157,.45); color: rgba(46,229,157,.95); background: rgba(46,229,157,.08);}
+    .tag.bad{border-color: rgba(255,93,122,.45); color: rgba(255,93,122,.95); background: rgba(255,93,122,.08);}
+    .footerNote{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.35;
+      margin-top:10px;
+    }
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ Homeland Security — Full PDF Quiz (Multiple Choice • Scrambled)</h1>
+    <div class="sub">
+      ✅ Questions + answers scramble every time. Definitions/wording are used as the answers on purpose (to help memorization).
+      <br>Tip: Upload this as <span class="mono">index.html</span> to a GitHub repo → Settings → Pages → Deploy from branch.
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="head"><h2>Controls</h2></div>
+      <div class="body">
+        <div class="pillrow">
+          <div class="pill">Night mode (navy)</div>
+          <div class="pill">Scramble: ON</div>
+          <div class="pill" id="pillCount">Questions: —</div>
+          <div class="pill" id="pillMode">Mode: Full test</div>
+        </div>
+
+        <div class="btnrow">
+          <button id="btnStart">Start / Restart</button>
+          <button id="btnSubmit" disabled>Submit Answer</button>
+          <button id="btnNext" disabled>Next</button>
+          <button id="btnReveal" class="secondary" disabled>Reveal Answer</button>
+          <button id="btnShuffle" class="secondary">Shuffle Order</button>
+          <button id="btnReview" class="secondary" disabled>Show Review</button>
+          <button id="btnResetScore" class="danger">Reset Score</button>
+        </div>
+
+        <div class="qmeta" style="margin-top:12px;">
+          <div><strong>Score:</strong> <span id="score">0</span> / <span id="answered">0</span></div>
+          <div><strong>Correct:</strong> <span id="correct">0</span></div>
+          <div><strong>Wrong:</strong> <span id="wrong">0</span></div>
+        </div>
+
+        <div class="progress" aria-label="progress">
+          <div class="bar" id="bar"></div>
+        </div>
+
+        <div class="footerNote">
+          “Definition words should be the answers” = you’ll see lots of questions where the <em>correct option is the definition</em> (or the exact term).<br>
+          Everything is pulled from the study guide: DHS components, civil liberties limits, SARs, noble cause corruption, fusion centers, analytical techniques, TSC codes, immigration/consular, terrorism/WMD, critical infrastructure, HAZMAT zones, RAIN model.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head"><h2>Question</h2></div>
+      <div class="body" id="quizArea">
+        <div class="qmeta">
+          <div><strong>Question #</strong> <span id="qNum">—</span></div>
+          <div><strong>Topic:</strong> <span id="qTopic">—</span></div>
+        </div>
+
+        <div class="bigq" id="qText">Press <strong>Start / Restart</strong>.</div>
+
+        <form class="choices" id="choices"></form>
+
+        <div id="feedback"></div>
+
+        <div id="endArea" style="display:none; margin-top:12px;">
+          <div class="feedback" style="margin-top:0;">
+            <div class="title">✅ Test finished</div>
+            <div class="small" id="finalLine"></div>
+          </div>
+          <div class="review" id="review"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+/* =========================
+   SOURCE CONTENT -> QUIZ BANK
+   (Built to cover the full PDF)
+   ========================= */
+
+const BANK = [
+  // DHS / OHS
+  {
+    topic: "DHS / OHS",
+    prompt: "Who was appointed as the first Director of the Office of Homeland Security (est. 2002)?",
+    correct: "Tom Ridge",
+    wrong: ["Janet Napolitano", "Michael Chertoff", "Alejandro Mayorkas"],
+    explain: "The study guide states Tom Ridge was appointed as the first Director of the Office of Homeland Security."
+  },
+  {
+    topic: "DHS Mission",
+    prompt: "Complete the memorization key: “DHS protects the homeland through ____.”",
+    correct: "prevention, protection, response, and recovery",
+    wrong: ["prevention, prosecution, patrol, and punishment", "planning, patrol, policy, and prisons", "presence, pursuit, protection, and prosecution"],
+    explain: "Memorization key: prevention, protection, response, and recovery."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which is listed as an Operational & Support Component of DHS?",
+    correct: "U.S. Citizenship & Immigration Services (USCIS)",
+    wrong: ["Federal Reserve System", "Department of Education", "Bureau of Land Management"],
+    explain: "USCIS is explicitly listed under DHS components in the study guide."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which DHS component handles disaster response?",
+    correct: "FEMA",
+    wrong: ["TSA", "ICE", "CBP"],
+    explain: "The guide’s test question identifies FEMA as the disaster response agency."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which organization is listed as a DHS component focused on transportation security?",
+    correct: "TSA",
+    wrong: ["DEA", "ATF", "IRS"],
+    explain: "TSA is listed under DHS operational/support components."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which organization is listed as a DHS component that provides federal law enforcement training?",
+    correct: "Federal Law Enforcement Training Centers (FLETC)",
+    wrong: ["FBI Academy (Quantico)", "West Point", "NLEOMF"],
+    explain: "FLETC is listed in the DHS components section."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which DHS component is responsible for maritime safety, security, and stewardship?",
+    correct: "U.S. Coast Guard",
+    wrong: ["U.S. Marshals Service", "National Guard Bureau", "NOAA"],
+    explain: "U.S. Coast Guard is listed as a DHS component."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which DHS component is a federal investigative agency for immigration and customs enforcement?",
+    correct: "ICE",
+    wrong: ["SSA", "EPA", "BOP"],
+    explain: "ICE is listed under DHS components."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which DHS component protects the nation’s leaders and investigates certain financial crimes?",
+    correct: "U.S. Secret Service",
+    wrong: ["U.S. Park Police", "U.S. Capitol Police", "U.S. Postal Inspection Service"],
+    explain: "U.S. Secret Service is listed as a DHS component."
+  },
+  {
+    topic: "DHS (PA)",
+    prompt: "The Governor’s Office of Homeland Security (PA) is aligned with the ____.",
+    correct: "Pennsylvania State Police",
+    wrong: ["Pennsylvania Department of Education", "Pennsylvania Department of Transportation", "Philadelphia Fire Department"],
+    explain: "The guide states it is aligned with the Pennsylvania State Police."
+  },
+
+  // Street-level policing & civil liberties
+  {
+    topic: "Civil Liberties",
+    prompt: "Street-level officers may NOT collect information on individuals or groups solely based on:",
+    correct: "religion, political beliefs, or cultural activity",
+    wrong: ["observable criminal behavior", "witness statements of a crime", "evidence of a breach or intrusion"],
+    explain: "The guide lists religion, political beliefs, and cultural activity as prohibited bases by themselves."
+  },
+  {
+    topic: "Civil Liberties",
+    prompt: "Pick the correct memorization key meaning: “Behavior = OK | Beliefs alone = NOT OK” means officers can collect information based on:",
+    correct: "Observable criminal behavior",
+    wrong: ["Religion alone", "Political views", "Cultural background"],
+    explain: "The guide’s test question shows observable criminal behavior is acceptable; beliefs alone are not."
+  },
+
+  // SARs
+  {
+    topic: "SARs",
+    prompt: "Suspicious Activity Reports (SARs) are shared with:",
+    correct: "DHS, FBI, and local/state/tribal/territorial police",
+    wrong: ["Only local police", "Only DHS", "Only the courts"],
+    explain: "The guide lists these recipients for SAR information sharing."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which is a valid SAR indicator (behavior-based)?",
+    correct: "Photography, observation, or surveillance of secure locations",
+    wrong: ["Religious practice", "Political protest", "Cultural attire"],
+    explain: "The guide gives photography of secure locations as a valid SAR indicator and warns against identity-based collection."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Select the definition that matches SAR focus:",
+    correct: "SARs focus on behavior, not identity.",
+    wrong: ["SARs focus on identity, not behavior.", "SARs focus on political beliefs.", "SARs focus on cultural background."],
+    explain: "Memorization key states SARs focus on BEHAVIOR, not identity."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which item is listed as a SAR indicator/behavior?",
+    correct: "Testing or probing security",
+    wrong: ["Wearing cultural clothing", "Holding a political sign", "Attending religious service"],
+    explain: "Testing/probing security is explicitly listed among SAR indicators."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which item is listed as a SAR indicator/behavior?",
+    correct: "Eliciting information",
+    wrong: ["Language spoken at home", "Nationality", "Political party registration"],
+    explain: "Eliciting information appears in the indicator list."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which item is listed as a SAR indicator/behavior?",
+    correct: "Breach or attempted intrusion",
+    wrong: ["Cultural activity", "Religious practice", "Political beliefs"],
+    explain: "Breach/attempted intrusion is listed as a SAR indicator."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which item is listed as a SAR indicator/behavior?",
+    correct: "Material acquisition & storage",
+    wrong: ["Cultural attire", "Political view", "Religion alone"],
+    explain: "Material acquisition & storage is listed as an SAR indicator."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which item is listed as a SAR indicator/behavior?",
+    correct: "Misrepresentation",
+    wrong: ["Cultural background", "Political beliefs", "Religion"],
+    explain: "Misrepresentation is listed in the SAR indicator list."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which item is listed as a SAR indicator/behavior?",
+    correct: "Sabotage, tampering, or vandalism",
+    wrong: ["Cultural activity", "Religious practice", "Political views"],
+    explain: "Sabotage/tampering/vandalism is listed as a SAR indicator."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which item is listed as a SAR indicator/behavior?",
+    correct: "Theft, loss, or diversion",
+    wrong: ["Religion alone", "Political views", "Cultural background"],
+    explain: "Theft/loss/diversion is listed as an SAR indicator."
+  },
+  {
+    topic: "SARs Indicators",
+    prompt: "Which item is listed as a SAR indicator/behavior?",
+    correct: "Expressed or implied threats",
+    wrong: ["Cultural activity", "Religious practice", "Political beliefs"],
+    explain: "Expressed or implied threats appear on the indicator list."
+  },
+
+  // Noble Cause Corruption
+  {
+    topic: "Noble Cause Corruption",
+    prompt: "Noble Cause Corruption is best defined as:",
+    correct: "An act motivated by the desire to protect society that poisons the truthfulness of information gathered by officers.",
+    wrong: [
+      "An accidental mistake in a report with no intent.",
+      "A lawful shortcut that saves time on paperwork.",
+      "A personal-gain bribe taken from a suspect."
+    ],
+    explain: "The guide defines it as good intentions that poison truthfulness (e.g., falsifying details)."
+  },
+  {
+    topic: "Noble Cause Corruption",
+    prompt: "Pick the memorization key meaning: “Good intention ≠ lawful action” matches which idea?",
+    correct: "Protecting society at the cost of truth",
+    wrong: ["Laziness", "Personal gain", "Mistaken identity"],
+    explain: "The guide’s question states noble cause corruption = protecting society at the cost of truth."
+  },
+
+  // Fusion centers / submission systems
+  {
+    topic: "Fusion Centers",
+    prompt: "Which system allows officers to submit SARs to the FBI?",
+    correct: "E-Guardian",
+    wrong: ["NCIC", "CLEAN", "PaCIC"],
+    explain: "The guide names the FBI E-Guardian System as a SAR entry method."
+  },
+  {
+    topic: "Fusion Centers",
+    prompt: "MAGLOCLEN stands for:",
+    correct: "Middle Atlantic-Great Lakes Organized Crime Law Enforcement Network",
+    wrong: ["Major Atlantic Group Local Crime Enforcement Network", "Mid-Atlantic Government Law Crime Liaison Enforcement Network", "Management and Logistics Organized Crime Law Enforcement Node"],
+    explain: "The acronym expansion is listed directly in the guide."
+  },
+  {
+    topic: "Fusion Centers",
+    prompt: "MAGLOCLEN serves Pennsylvania as a:",
+    correct: "fusion center",
+    wrong: ["court system", "probation office", "private security contractor"],
+    explain: "The guide says MAGLOCLEN serves PA as a fusion center."
+  },
+  {
+    topic: "Fusion Centers",
+    prompt: "PaCIC services include:",
+    correct: "Investigative support, intelligence summaries, organization charts, link analysis, time-event analysis, and a terrorism tip line",
+    wrong: ["Issuing passports and visas", "Running fire/EMS dispatch", "Writing criminal statutes"],
+    explain: "These PaCIC services are listed in the study guide."
+  },
+  {
+    topic: "Fusion Centers",
+    prompt: "Pick the best definition: Fusion Centers =",
+    correct: "share, analyze, and connect intelligence",
+    wrong: ["replace patrol work", "handle only immigration paperwork", "run only emergency medical response"],
+    explain: "Memorization key: Fusion Centers = share, analyze, connect intelligence."
+  },
+
+  // Analytical techniques
+  {
+    topic: "Analytical Techniques",
+    prompt: "Link Analysis is defined as:",
+    correct: "Identifies relationships between people, businesses, and objects",
+    wrong: ["Tracks movement of goods/currency/services", "Reviews financial records of a target", "Analyzes only crime scenes for DNA"],
+    explain: "The guide defines link analysis as identifying relationships between people/businesses/objects."
+  },
+  {
+    topic: "Analytical Techniques",
+    prompt: "Commodity Flow Analysis is defined as:",
+    correct: "Tracks movement of goods, currency, and services",
+    wrong: ["Identifies relationships between people/businesses/objects", "Reviews financial records of a target", "Telephone toll analysis only"],
+    explain: "The guide defines commodity flow analysis as tracking movement of goods, currency, and services."
+  },
+  {
+    topic: "Analytical Techniques",
+    prompt: "Financial Analysis is defined as:",
+    correct: "Reviews financial records of a target",
+    wrong: ["Tracks movement of goods/currency/services", "Identifies relationships between people/businesses/objects", "Maps only physical routes"],
+    explain: "The guide says financial analysis reviews financial records of a target."
+  },
+  {
+    topic: "Analytical Techniques",
+    prompt: "Communication Analysis includes:",
+    correct: "Telephone toll analysis and cellular communications analysis",
+    wrong: ["Fingerprint dusting and DNA swabs", "K9 tracking and bite reports", "Fire investigation and arson lab work"],
+    explain: "The guide lists telephone toll analysis + cellular communications analysis under communication analysis."
+  },
+  {
+    topic: "Analytical Techniques",
+    prompt: "Memorization key: Follow the ____.",
+    correct: "people, money, and communication",
+    wrong: ["paper, patrol, and policy", "proof, pleading, and punishment", "politics, perception, and persuasion"],
+    explain: "The guide’s memorization key says: Follow the people, money, and communication."
+  },
+
+  // Terrorism Screening Center (TSC)
+  {
+    topic: "TSC",
+    prompt: "The Terrorism Screening Center (TSC) uses:",
+    correct: "CLEAN / JNET",
+    wrong: ["Only social media platforms", "Only local RMS systems", "Only DMV records"],
+    explain: "The guide states TSC uses CLEAN/JNET."
+  },
+  {
+    topic: "TSC",
+    prompt: "TSC accesses information via:",
+    correct: "NCIC",
+    wrong: ["NHTSA", "ATF eTrace", "PACER"],
+    explain: "The guide states TSC accesses information via NCIC."
+  },
+  {
+    topic: "TSC Handling Codes",
+    prompt: "Which is a listed TSC handling code instruction?",
+    correct: "Approach with caution, call TSC",
+    wrong: ["Ignore the hit and continue the stop", "Immediately release the subject", "Use force without verification"],
+    explain: "The guide repeats: Hit = slow down, verify, call TSC; and “Approach with caution, call TSC.”"
+  },
+  {
+    topic: "TSC",
+    prompt: "After a TSC hit, what should an officer do?",
+    correct: "Approach with caution and call TSC",
+    wrong: ["Ignore it", "Immediately release", "Use force"],
+    explain: "This matches the guide’s test question and memorization key."
+  },
+  {
+    topic: "TSC",
+    prompt: "Memorization key: Hit =",
+    correct: "slow down, verify, call TSC",
+    wrong: ["speed up and arrest", "ignore and continue", "use force immediately"],
+    explain: "The guide’s memorization key says: Hit = slow down, verify, call TSC."
+  },
+
+  // Immigration & consular
+  {
+    topic: "Immigration",
+    prompt: "Immigration Reform & Control Act (1986) requires employers to:",
+    correct: "verify employee eligibility to work in the U.S.",
+    wrong: ["issue visas to foreign nationals", "grant citizenship approvals", "run border checkpoints"],
+    explain: "The guide states employers must verify eligibility to work in the U.S."
+  },
+  {
+    topic: "Immigration",
+    prompt: "Which is listed as a legal document recognized (per guide list)?",
+    correct: "Permanent resident card",
+    wrong: ["Library card", "Student hall pass", "Gym membership card"],
+    explain: "Permanent resident card appears in the recognized documents list."
+  },
+  {
+    topic: "Immigration",
+    prompt: "Which is listed as a legal document recognized (per guide list)?",
+    correct: "Employment authorization card",
+    wrong: ["Transit pass", "Credit card", "Voter registration flyer"],
+    explain: "Employment authorization card is in the guide list."
+  },
+  {
+    topic: "Immigration",
+    prompt: "Which is listed as a legal document recognized (per guide list)?",
+    correct: "Passport",
+    wrong: ["Utility bill only", "Rental agreement only", "Social media profile"],
+    explain: "Passport appears in the guide list."
+  },
+  {
+    topic: "Immigration",
+    prompt: "Which is listed as a legal document recognized (per guide list)?",
+    correct: "Birth certificate",
+    wrong: ["School report card", "Store receipt", "Bank statement"],
+    explain: "Birth certificate appears in the guide list."
+  },
+  {
+    topic: "Immigration",
+    prompt: "Which is listed as a legal document recognized (per guide list)?",
+    correct: "Social Security card",
+    wrong: ["Costco card", "Police department ID alone", "Employee badge only"],
+    explain: "Social Security card appears in the guide list."
+  },
+  {
+    topic: "Consular",
+    prompt: "A Consular Officer is best defined as:",
+    correct: "Foreign government employee assisting their citizens abroad",
+    wrong: ["U.S. immigration judge", "Local patrol supervisor", "Private investigator hired by DHS"],
+    explain: "The guide defines a Consular Officer that way."
+  },
+  {
+    topic: "Immigration",
+    prompt: "Who can determine if a foreign national is illegal (per guide)?",
+    correct: "Immigration officer",
+    wrong: ["Any officer", "Supervisor", "Judge only"],
+    explain: "The guide’s test question: Immigration officer decides status."
+  },
+  {
+    topic: "Immigration",
+    prompt: "Memorization key: Only ____ decide status.",
+    correct: "immigration officers",
+    wrong: ["any patrol officers", "dispatchers", "magistrates on scene"],
+    explain: "The guide states: Only immigration officers decide status."
+  },
+
+  // Terrorism types & WMD / threats
+  {
+    topic: "Terrorism Types",
+    prompt: "International terrorism is defined in the guide as:",
+    correct: "terrorism that crosses national borders",
+    wrong: ["any local crime", "civil disorder with no borders involved", "only cybercrime inside one city"],
+    explain: "The guide states international terrorism crosses national borders."
+  },
+  {
+    topic: "Threat Types",
+    prompt: "The three threat types listed are:",
+    correct: "Criminal, Intelligence, Terrorism",
+    wrong: ["Medical, Fire, Weather", "Felony, Misdemeanor, Summary", "Local, State, Federal"],
+    explain: "The guide lists three threat types: Criminal, Intelligence, Terrorism."
+  },
+  {
+    topic: "WMD",
+    prompt: "Weapons of Mass Destruction (WMD) include which option from the guide list?",
+    correct: "Biological agents",
+    wrong: ["Handcuffs", "Pepper spray", "Patrol radio"],
+    explain: "The guide lists biological agents under WMD."
+  },
+  {
+    topic: "WMD",
+    prompt: "Weapons of Mass Destruction (WMD) include which option from the guide list?",
+    correct: "Radiation devices",
+    wrong: ["Traffic cones", "Body-worn cameras", "Ticket books"],
+    explain: "Radiation devices are listed under WMD."
+  },
+  {
+    topic: "WMD",
+    prompt: "Weapons of Mass Destruction (WMD) include which option from the guide list?",
+    correct: "Poison gas",
+    wrong: ["Taser", "Flashlight", "Gloves"],
+    explain: "Poison gas appears in the WMD list."
+  },
+  {
+    topic: "WMD",
+    prompt: "Weapons of Mass Destruction (WMD) include which option from the guide list?",
+    correct: "Incendiary",
+    wrong: ["Traffic violations", "Parking tickets", "Field notes"],
+    explain: "Incendiary is listed under WMD."
+  },
+  {
+    topic: "WMD",
+    prompt: "Weapons of Mass Destruction (WMD) include which option from the guide list?",
+    correct: "Bombs, grenades, rockets (>4 oz)",
+    wrong: ["Pocket knives (<4 in)", "Training rounds", "Rubber batons"],
+    explain: "The guide lists bombs/grenades/rockets (>4 oz) under WMD."
+  },
+  {
+    topic: "WMD",
+    prompt: "Memorization key: WMD =",
+    correct: "mass casualties or disruption",
+    wrong: ["small-scale nuisance", "only property damage", "only identity theft"],
+    explain: "The guide’s memorization key states WMD = mass casualties or disruption."
+  },
+
+  // Critical infrastructure / CIKR / chemical segments
+  {
+    topic: "Critical Infrastructure (CIKR)",
+    prompt: "CIKR is best described as:",
+    correct: "systems society depends on daily",
+    wrong: ["optional entertainment venues only", "only private homes", "only shopping malls"],
+    explain: "Memorization key: CIKR = systems society depends on daily."
+  },
+  {
+    topic: "Critical Infrastructure (CIKR)",
+    prompt: "Which is listed as critical infrastructure?",
+    correct: "Energy",
+    wrong: ["Clothing outlets", "Gyms", "Retail stores"],
+    explain: "Energy is explicitly listed as critical infrastructure."
+  },
+  {
+    topic: "Critical Infrastructure (CIKR)",
+    prompt: "Which sector is listed as critical infrastructure?",
+    correct: "Banking & finance",
+    wrong: ["Movie theaters", "Arcades", "Theme parks"],
+    explain: "Banking & finance is listed under CIKR."
+  },
+  {
+    topic: "Critical Infrastructure (CIKR)",
+    prompt: "Which sector is listed as critical infrastructure?",
+    correct: "IT & communications",
+    wrong: ["Fashion blogging", "Street vending", "Sports merch stores"],
+    explain: "IT & communications is listed under CIKR."
+  },
+  {
+    topic: "Critical Infrastructure (CIKR)",
+    prompt: "Which sector is listed as critical infrastructure?",
+    correct: "Healthcare & public health",
+    wrong: ["Nightclubs", "Bars", "Concert venues"],
+    explain: "Healthcare & public health is listed under CIKR."
+  },
+  {
+    topic: "Chemical Sector",
+    prompt: "Chemical sector segments include:",
+    correct: "Basic chemicals, Specialty chemicals, Agricultural chemicals, Pharmaceuticals, Consumer products",
+    wrong: ["Only pharmaceuticals", "Only basic chemicals", "Only consumer products"],
+    explain: "The guide lists five chemical sector segments."
+  },
+
+  // HAZMAT zones
+  {
+    topic: "HAZMAT Control Zones",
+    prompt: "Hot Zone is defined as:",
+    correct: "Incident area",
+    wrong: ["Decontamination", "Command & support", "Staging only"],
+    explain: "The guide defines Hot Zone as the incident area."
+  },
+  {
+    topic: "HAZMAT Control Zones",
+    prompt: "Warm Zone is defined as:",
+    correct: "Decontamination",
+    wrong: ["Incident area", "Command & support", "Evidence storage"],
+    explain: "The guide defines Warm Zone as decontamination."
+  },
+  {
+    topic: "HAZMAT Control Zones",
+    prompt: "Cold Zone is defined as:",
+    correct: "Command & support",
+    wrong: ["Incident area", "Decontamination", "Hot entry team only"],
+    explain: "The guide defines Cold Zone as command & support."
+  },
+  {
+    topic: "HAZMAT Control Zones",
+    prompt: "Where is decontamination done?",
+    correct: "Warm zone",
+    wrong: ["Hot zone", "Cold zone", "Command post"],
+    explain: "The guide’s test question answers: Warm zone."
+  },
+  {
+    topic: "HAZMAT Control Zones",
+    prompt: "Memorization key: Hot = ____ | Warm = ____ | Cold = ____",
+    correct: "danger | clean | command",
+    wrong: ["command | danger | clean", "clean | command | danger", "danger | command | clean"],
+    explain: "The guide’s memorization key states: Hot = danger | Warm = clean | Cold = command."
+  },
+
+  // RAIN model
+  {
+    topic: "RAIN Model",
+    prompt: "RAIN stands for:",
+    correct: "Recognize, Avoid, Isolate, Notify",
+    wrong: ["React, Act, Inform, Neutralize", "Respond, Assist, Investigate, Neutralize", "Run, Alert, Ignore, Notify"],
+    explain: "The guide states: Recognize the hazard; Avoid (time/distance/shielding); Isolate/evacuate/shelter; Notify command."
+  },
+  {
+    topic: "RAIN Model",
+    prompt: "Which option best matches the RAIN step 'Avoid'?",
+    correct: "Use time, distance, shielding",
+    wrong: ["Immediately enter the hot zone", "Ignore the hazard until backup arrives", "Only document later without changing position"],
+    explain: "The guide describes Avoid as using time, distance, and shielding."
+  },
+  {
+    topic: "RAIN Model",
+    prompt: "Which option best matches the RAIN step 'Isolate'?",
+    correct: "Isolate / evacuate / shelter in place",
+    wrong: ["Arrest everyone present", "Only collect names and leave", "Broadcast to social media"],
+    explain: "The guide lists: Isolate / evacuate / shelter in place."
+  },
+  {
+    topic: "RAIN Model",
+    prompt: "Which option best matches the RAIN step 'Notify'?",
+    correct: "Notify command",
+    wrong: ["Notify the media", "Notify only a friend", "Notify after the scene is cleared"],
+    explain: "The guide explicitly says Notify command."
+  },
+
+  // Extra coverage from lists (DHS offices)
+  {
+    topic: "DHS Components",
+    prompt: "Which DHS office/component is listed in the study guide?",
+    correct: "Office of Intelligence & Analysis",
+    wrong: ["Office of Highway Safety", "Office of Education Grants", "Office of Space Exploration"],
+    explain: "Office of Intelligence & Analysis is listed in the DHS component list."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which DHS office/component is listed in the study guide?",
+    correct: "Science & Technology Directorate",
+    wrong: ["National Space Technology Directorate", "Department of Technology Transfer", "Science & Sports Directorate"],
+    explain: "Science & Technology Directorate is listed under DHS components."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which DHS office/component is listed in the study guide?",
+    correct: "Directorate for Management",
+    wrong: ["Directorate for Sports", "Directorate for Schools", "Directorate for Parks"],
+    explain: "Directorate for Management appears in the DHS list."
+  },
+  {
+    topic: "DHS Components",
+    prompt: "Which DHS office/component is listed in the study guide?",
+    correct: "Domestic Nuclear Detection Office",
+    wrong: ["Domestic Weather Detection Office", "National Meteor Detection Office", "Nuclear Energy Regulation Office"],
+    explain: "Domestic Nuclear Detection Office is listed under DHS components."
+  }
+];
+
+/* =========================
+   UTILITIES
+   ========================= */
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function makeChoices(q){
+  const choices = [q.correct, ...q.wrong];
+  const scrambled = shuffle(choices);
+  return scrambled.map((txt, idx) => ({
+    id: `c${idx}`,
+    txt,
+    isCorrect: txt === q.correct
+  }));
+}
+
+function pct(n,d){ return d===0 ? 0 : Math.round((n/d)*100); }
+
+/* =========================
+   STATE
+   ========================= */
+
+let order = [];
+let i = 0;
+let current = null;
+let currentChoices = [];
+let locked = false;
+
+let stats = {
+  answered: 0,
+  correct: 0,
+  wrong: 0
+};
+
+let history = []; // {q, picked, correct, explain}
+
+/* =========================
+   UI HOOKS
+   ========================= */
+
+const pillCount = document.getElementById("pillCount");
+const qNum = document.getElementById("qNum");
+const qTopic = document.getElementById("qTopic");
+const qText = document.getElementById("qText");
+const choicesEl = document.getElementById("choices");
+const feedbackEl = document.getElementById("feedback");
+
+const btnStart = document.getElementById("btnStart");
+const btnSubmit = document.getElementById("btnSubmit");
+const btnNext = document.getElementById("btnNext");
+const btnReveal = document.getElementById("btnReveal");
+const btnShuffle = document.getElementById("btnShuffle");
+const btnReview = document.getElementById("btnReview");
+const btnResetScore = document.getElementById("btnResetScore");
+
+const scoreEl = document.getElementById("score");
+const answeredEl = document.getElementById("answered");
+const correctEl = document.getElementById("correct");
+const wrongEl = document.getElementById("wrong");
+const barEl = document.getElementById("bar");
+
+const endArea = document.getElementById("endArea");
+const finalLine = document.getElementById("finalLine");
+const reviewEl = document.getElementById("review");
+
+pillCount.textContent = `Questions: ${BANK.length}`;
+
+/* =========================
+   RENDER
+   ========================= */
+
+function updateStatsUI(){
+  scoreEl.textContent = stats.correct;
+  answeredEl.textContent = stats.answered;
+  correctEl.textContent = stats.correct;
+  wrongEl.textContent = stats.wrong;
+
+  const progress = pct(i, order.length);
+  barEl.style.width = `${progress}%`;
+}
+
+function renderQuestion(){
+  endArea.style.display = "none";
+  reviewEl.innerHTML = "";
+  feedbackEl.innerHTML = "";
+  locked = false;
+
+  current = BANK[order[i]];
+  currentChoices = makeChoices(current);
+
+  qNum.textContent = `${i+1} / ${order.length}`;
+  qTopic.textContent = current.topic;
+  qText.textContent = current.prompt;
+
+  choicesEl.innerHTML = "";
+
+  const letters = ["A","B","C","D","E","F"];
+  currentChoices.forEach((c, idx) => {
+    const label = document.createElement("label");
+    label.className = "choice";
+
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "pick";
+    input.value = c.id;
+    input.addEventListener("change", () => {
+      if(!locked) btnSubmit.disabled = false;
+    });
+
+    const letter = document.createElement("div");
+    letter.className = "letter";
+    letter.textContent = letters[idx] || String(idx+1);
+
+    const txt = document.createElement("div");
+    txt.className = "txt";
+    txt.textContent = c.txt;
+
+    label.appendChild(input);
+    label.appendChild(letter);
+    label.appendChild(txt);
+
+    choicesEl.appendChild(label);
+  });
+
+  btnSubmit.disabled = true;
+  btnNext.disabled = true;
+  btnReveal.disabled = false;
+  btnReview.disabled = history.length === 0;
+  updateStatsUI();
+}
+
+function showFeedback(ok, pickedText){
+  const div = document.createElement("div");
+  div.className = "feedback " + (ok ? "good":"bad");
+
+  const title = document.createElement("div");
+  title.className = "title";
+  title.textContent = ok ? "✅ Correct" : "❌ Wrong";
+
+  const small = document.createElement("div");
+  small.className = "small";
+
+  const correctText = current.correct;
+  if(ok){
+    small.textContent = `You picked: "${pickedText}". That matches the correct answer.`;
+  } else {
+    small.textContent = `You picked: "${pickedText}". Correct answer: "${correctText}".`;
+  }
+
+  const exp = document.createElement("div");
+  exp.className = "small";
+  exp.style.marginTop = "8px";
+  exp.textContent = "Explanation: " + current.explain;
+
+  div.appendChild(title);
+  div.appendChild(small);
+  div.appendChild(exp);
+
+  feedbackEl.innerHTML = "";
+  feedbackEl.appendChild(div);
+}
+
+/* =========================
+   FLOW
+   ========================= */
+
+function startTest(){
+  order = Array.from({length: BANK.length}, (_, idx) => idx);
+  order = shuffle(order);
+  i = 0;
+  history = [];
+  stats = { answered:0, correct:0, wrong:0 };
+  updateStatsUI();
+  renderQuestion();
+}
+
+function shuffleOnly(){
+  // reshuffle remaining questions without resetting score (nice for practice)
+  const remaining = order.slice(i);
+  const done = order.slice(0,i);
+  order = done.concat(shuffle(remaining));
+  renderQuestion();
+}
+
+function getSelected(){
+  const picked = document.querySelector('input[name="pick"]:checked');
+  if(!picked) return null;
+  return picked.value;
+}
+
+function lockChoices(){
+  locked = true;
+  btnSubmit.disabled = true;
+  btnNext.disabled = false;
+  btnReveal.disabled = true;
+  const inputs = choicesEl.querySelectorAll("input");
+  inputs.forEach(inp => inp.disabled = true);
+}
+
+function submitAnswer(){
+  if(locked) return;
+  const selId = getSelected();
+  if(!selId) return;
+
+  const pickedChoice = currentChoices.find(c => c.id === selId);
+  const ok = !!pickedChoice?.isCorrect;
+
+  stats.answered += 1;
+  if(ok) stats.correct += 1;
+  else stats.wrong += 1;
+
+  history.push({
+    q: current.prompt,
+    topic: current.topic,
+    picked: pickedChoice.txt,
+    correct: current.correct,
+    ok,
+    explain: current.explain
+  });
+
+  showFeedback(ok, pickedChoice.txt);
+  lockChoices();
+  btnReview.disabled = history.length === 0;
+  updateStatsUI();
+}
+
+function revealAnswer(){
+  if(locked) return;
+  // show correct without counting score
+  showFeedback(true, current.correct);
+  const note = document.createElement("div");
+  note.className = "small";
+  note.style.marginTop = "8px";
+  note.style.color = "var(--warn)";
+  note.textContent = "Reveal mode: score not counted until you submit.";
+  feedbackEl.querySelector(".feedback")?.appendChild(note);
+}
+
+function nextQuestion(){
+  if(i < order.length - 1){
+    i += 1;
+    renderQuestion();
+  } else {
+    finish();
+  }
+}
+
+function finish(){
+  btnSubmit.disabled = true;
+  btnNext.disabled = true;
+  btnReveal.disabled = true;
+
+  qNum.textContent = `${order.length} / ${order.length}`;
+  qTopic.textContent = "Done";
+  qText.textContent = "You finished the full set.";
+
+  choicesEl.innerHTML = "";
+  feedbackEl.innerHTML = "";
+
+  endArea.style.display = "block";
+  const percent = pct(stats.correct, stats.answered || order.length);
+  finalLine.textContent = `Score: ${stats.correct}/${stats.answered} (${percent}%). Wrong: ${stats.wrong}.`;
+
+  renderReview(true);
+  updateStatsUI();
+}
+
+function renderReview(showAll){
+  reviewEl.innerHTML = "";
+
+  const items = showAll ? history : history.filter(h => !h.ok);
+
+  items.forEach((h, idx) => {
+    const box = document.createElement("div");
+    box.className = "reviewItem";
+
+    const q = document.createElement("div");
+    q.className = "q";
+    q.textContent = `${idx+1}. (${h.topic}) ${h.q}`;
+
+    const a = document.createElement("div");
+    a.className = "a";
+    a.textContent =
+      `Your answer: ${h.picked}\n` +
+      `Correct: ${h.correct}\n` +
+      `Explanation: ${h.explain}`;
+
+    const tag = document.createElement("div");
+    tag.className = "tag " + (h.ok ? "good" : "bad");
+    tag.textContent = h.ok ? "Correct" : "Wrong";
+
+    box.appendChild(q);
+    box.appendChild(a);
+    box.appendChild(tag);
+    reviewEl.appendChild(box);
+  });
+
+  if(items.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "feedback good";
+    empty.innerHTML = `<div class="title">✅ Nothing to review</div><div class="small">No wrong answers logged yet.</div>`;
+    reviewEl.appendChild(empty);
+  }
+}
+
+/* =========================
+   EVENTS
+   ========================= */
+
+btnStart.addEventListener("click", startTest);
+btnShuffle.addEventListener("click", shuffleOnly);
+btnSubmit.addEventListener("click", submitAnswer);
+btnReveal.addEventListener("click", revealAnswer);
+btnNext.addEventListener("click", nextQuestion);
+
+btnReview.addEventListener("click", () => {
+  endArea.style.display = "block";
+  finalLine.textContent = `Current score: ${stats.correct}/${stats.answered} (${pct(stats.correct, stats.answered)}%).`;
+  renderReview(true);
+});
+
+btnResetScore.addEventListener("click", () => {
+  stats = { answered:0, correct:0, wrong:0 };
+  history = [];
+  updateStatsUI();
+  feedbackEl.innerHTML = "";
+  endArea.style.display = "none";
+  btnReview.disabled = true;
+});
+
+/* Auto start */
+startTest();
+</script>
+</body>
+</html>
